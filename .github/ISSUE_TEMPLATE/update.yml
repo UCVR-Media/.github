@@ -1,0 +1,52 @@
+name: Update
+description: Update Shopware, an extension, a theme or server software.
+labels: ["update"]
+body:
+  - type: input
+    id: customer
+    attributes:
+      label: Customer / shop
+      description: Which shop or system? "internal" for agency projects.
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: What is updated
+      multiple: true
+      options:
+        - Shopware core
+        - Extension (own)
+        - Extension (store / third party)
+        - Theme
+        - Server / Plesk / PHP
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: e.g. Shopware 6.7.10.2 -> 6.7.17.1
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Changelog notes and risks
+      description: Breaking changes, migrations, affected extensions, required tests.
+  - type: textarea
+    id: plan
+    attributes:
+      label: Plan
+      value: |
+        - [ ] Local
+        - [ ] Staging tested
+        - [ ] Live approved by Thomas
+        - [ ] Live verified
+        - [ ] Customer informed
+  - type: input
+    id: time-spent
+    attributes:
+      label: Time spent
+      description: 'Hours already spent, e.g. 0.5. Later time is added as a comment "Time: 1.25h".'
