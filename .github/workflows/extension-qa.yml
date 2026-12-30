@@ -34,8 +34,10 @@ jobs:
           tools: composer:v2
           coverage: none
 
+      # Not --strict: Shopware plugins need the "version" field, which Composer
+      # reports as a warning.
       - name: composer.json
-        run: composer validate --no-check-publish --no-check-lock --strict
+        run: composer validate --no-check-publish --no-check-lock
 
       - name: PHP syntax
         run: |
