@@ -56,10 +56,15 @@ jobs:
             exit 1
           fi
 
-          # Section "# <version>" (or "## <version> – date") up to the next heading of that level.
+          # Section "# <version>" (or "## <version> – date") up to the next
+          # heading of the same or a higher level; subsections stay included.
           section() {
             awk -v v="$version" '
-              /^#{1,2} / { if (found) exit; if ($2 == v) { found = 1; next } }
+              /^#+ / {
+                level = length($1)
+                if (found && level <= found) exit
+                if (!found && level <= 2 && $2 == v) { found = level; next }
+              }
               found { print }
             ' "$1" | sed -e '/./,$!d' | sed -e :a -e '/^\n*$/{$d;N;ba' -e '}'
           }
