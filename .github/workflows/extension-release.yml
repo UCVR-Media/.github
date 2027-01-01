@@ -10,8 +10,9 @@ name: Extension release
 #       permissions:
 #         contents: write
 #
-# The version in composer.json decides. If the tag v<version> exists, nothing
-# happens. Otherwise the version must be higher than the newest v* tag and
+# The version in composer.json decides. Version 0.0.0 means "never released"
+# (UcvrExtensionTemplate and new extensions): nothing happens. If the tag
+# v<version> exists, nothing happens either. Otherwise the version must be higher than the newest v* tag and
 # both CHANGELOG.md and CHANGELOG_de-DE.md need a section "# <version>".
 # On a pull request this is checked and the ZIP is built as a test; on main
 # the tag, the GitHub release (notes from both changelogs) and the ZIP are
@@ -43,6 +44,12 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "name=$name" >> "$GITHUB_OUTPUT"
+
+          if [ "$version" = "0.0.0" ]; then
+            echo "Version 0.0.0: not ready for a first release, nothing to do."
+            echo "release=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
 
           if git rev-parse -q --verify "refs/tags/$tag" > /dev/null; then
             echo "$tag exists already: nothing to release."
@@ -85,6 +92,15 @@ jobs:
 
       - uses: shopware/shopware-cli-action@v3
         if: steps.meta.outputs.release == 'true'
+
+      # shopware-cli already leaves out .git, .github, tests, var and the like.
+      # These are UCVR's own development files: agent rules, tools, plans and
+      # work lists. None of them belongs in a shop.
+      - name: Remove development files
+        if: steps.meta.outputs.release == 'true'
+        run: |
+          rm -rf .agents .claude .codex AGENTS.md CLAUDE.md tools docs/superpowers \
+            docs/*.csv phpunit.integration.xml.dist
 
       - name: Build ZIP
         if: steps.meta.outputs.release == 'true'
