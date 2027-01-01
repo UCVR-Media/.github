@@ -93,6 +93,15 @@ jobs:
       - uses: shopware/shopware-cli-action@v3
         if: steps.meta.outputs.release == 'true'
 
+      # shopware-cli already leaves out .git, .github, tests, var and the like.
+      # These are UCVR's own development files: agent rules, tools, plans and
+      # work lists. None of them belongs in a shop.
+      - name: Remove development files
+        if: steps.meta.outputs.release == 'true'
+        run: |
+          rm -rf .agents .claude .codex AGENTS.md CLAUDE.md tools docs/superpowers \
+            docs/*.csv phpunit.integration.xml.dist
+
       - name: Build ZIP
         if: steps.meta.outputs.release == 'true'
         run: |
