@@ -86,7 +86,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/dist"
-          shopware-cli extension zip . --disable-git --release --output-directory "$RUNNER_TEMP/dist"
+          shopware-cli extension package . --disable-git --release --output-directory "$RUNNER_TEMP/dist"
           ls -l "$RUNNER_TEMP/dist"
           shopware-cli extension validate "$(ls "$RUNNER_TEMP"/dist/*.zip | head -n 1)"
 
