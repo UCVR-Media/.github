@@ -90,7 +90,7 @@ jobs:
           ls -l "$RUNNER_TEMP/dist"
           shopware-cli extension validate "$(ls "$RUNNER_TEMP"/dist/*.zip | head -n 1)"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         if: steps.meta.outputs.release == 'true'
         with:
           name: ${{ github.event.repository.name }}-${{ steps.meta.outputs.version }}
